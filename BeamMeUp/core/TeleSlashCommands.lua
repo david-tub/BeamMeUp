@@ -676,14 +676,14 @@ local function BMU_getDiagnosticVersion()
 end
 
 local function BMU_sc_mapDiagZone(label, zoneId)
-    local mapId = GetMapIdByZoneId and GetMapIdByZoneId(zoneId) or nil
-    local mapIndex = GetMapIndexByZoneId and GetMapIndexByZoneId(zoneId) or nil
-    local parentZoneId = GetParentZoneId and GetParentZoneId(zoneId) or nil
-    local parentIndex = parentZoneId and GetMapIndexByZoneId and GetMapIndexByZoneId(parentZoneId) or nil
-    local bmuIndex = BMU.getMapIndex and BMU.getMapIndex(zoneId) or nil
-    local zoneIndex = GetMapZoneIndexByMapId and mapId and GetMapZoneIndexByMapId(mapId) or nil
+    local mapId = GetMapIdByZoneId(zoneId)
+    local mapIndex = GetMapIndexByZoneId(zoneId)
+    local parentZoneId = GetParentZoneId(zoneId)
+    local parentIndex = parentZoneId and GetMapIndexByZoneId(parentZoneId) or nil
+    local bmuIndex = BMU.getMapIndex(zoneId)
+    local zoneIndex = mapId and GetMapZoneIndexByMapId(mapId) or nil
     local mapName = ""
-    if mapId and GetMapInfoById then
+    if mapId then
         mapName = select(1, GetMapInfoById(mapId)) or ""
     end
 

@@ -130,12 +130,8 @@ local function alertTeleporterLoaded()
 
     -- Rebuild the account-specific view now that collectible ownership data is
     -- available, then query only if the shared server pool has new house IDs.
-    if BMU.refreshHouseTourVisibleCache then
-        BMU.refreshHouseTourVisibleCache()
-    end
-    if BMU.checkHouseTourCacheForNewHouses then
-        BMU.checkHouseTourCacheForNewHouses()
-    end
+    BMU.refreshHouseTourVisibleCache()
+    BMU.checkHouseTourCacheForNewHouses()
 end
 
 
@@ -995,7 +991,7 @@ local function OnAddOnLoaded(eventCode, addOnName)
         GetWorldName(),
         "BMU_HouseTours_ServerWide_Pool"
     )
-	if BMU.loadHouseTourSavedCache then BMU.loadHouseTourSavedCache() end
+	BMU.loadHouseTourSavedCache()
 	BMU.savedVarsChar = ZO_SavedVars:NewCharacterIdSettings(SVTabName, 	3, nil, BMU.DefaultsCharacter, 	nil)
 	local BMU_savedVarsAcc = BMU.savedVarsAcc
 
@@ -1022,9 +1018,7 @@ local function OnAddOnLoaded(eventCode, addOnName)
     -- the marker; EVENT_JUMP_FAILED triggers a refresh of the House Tours cache.
     local houseTourEventNamespace = appName .. "_HouseTours"
     EM:RegisterForEvent(houseTourEventNamespace, EVENT_PLAYER_ACTIVATED, BMU.clearHouseTourPendingVisit)
-    if EVENT_JUMP_FAILED then
-        EM:RegisterForEvent(houseTourEventNamespace, EVENT_JUMP_FAILED, BMU.houseTourJumpFailed)
-    end
+    EM:RegisterForEvent(houseTourEventNamespace, EVENT_JUMP_FAILED, BMU.houseTourJumpFailed)
 
 	--- initialize slash commands
 	BMU.activateSlashCommands()

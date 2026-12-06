@@ -212,15 +212,12 @@ end
 local BMU_formatName = BMU.formatName                                                      --INS251229 Baertram
 
 -- ESO names may contain grammatical suffixes such as "^pd,in", "^p" or
--- "^m". These are localization metadata, not part of the name shown in BMU.
--- Remove the token itself instead of everything after the caret: some callers
--- wrap names in quotes or append other tooltip punctuation after the token.
+-- "^m". Use the native ESO formatter to remove localization metadata.
 function BMU.cleanHouseTourZoneName(zoneName)
     if type(zoneName) ~= "string" or zoneName == "" then
         return zoneName
     end
-    local cleanName = string_gsub(zoneName, "%^%a[%w_,]*", "")
-    return (string_gsub(cleanName, "%s+$", ""))
+    return ZO_CachedStrFormat("<<C:1>>", zoneName)
 end
 
 -- Tooltip strings can wrap a localized name in quotes, so clean the individual
@@ -254,8 +251,8 @@ end
 -- projected from that shared pool for the currently logged-in account.
 function BMU.refreshHouseTourVisibleCache()
     local serverListings = BMU.houseTourServerListings or {}
-    local ownedHouseIds = BMU.getOwnedHouseIdsForHouseTours and BMU.getOwnedHouseIdsForHouseTours() or {}
-    local myDisplayName = GetDisplayName and GetDisplayName() or nil
+    local ownedHouseIds = BMU.getOwnedHouseIdsForHouseTours()
+    local myDisplayName = GetDisplayName()
     local visibleListings = {}
 
     for _, listing in ipairs(serverListings) do
@@ -274,9 +271,9 @@ function BMU.refreshHouseTourVisibleCache()
                 end
                 worldMapListing.houseTourContextZoneId = 980
                 worldMapListing.houseTourMapZoneId = 980
-                worldMapListing.houseTourMapId = GetMapIdByZoneId and GetMapIdByZoneId(980) or nil
+                worldMapListing.houseTourMapId = GetMapIdByZoneId(980)
                 worldMapListing.mapId = worldMapListing.houseTourMapId
-                worldMapListing.mapIndex = (BMU_getMapIndex and BMU_getMapIndex(980)) or worldMapListing.mapIndex
+                worldMapListing.mapIndex = BMU_getMapIndex(980) or worldMapListing.mapIndex
                 worldMapListing.houseTourDisplayZoneName = BMU.cleanHouseTourZoneName(GetZoneNameById(981))
                 worldMapListing.houseTourDisplayParentZoneName = BMU.formatHouseTourZoneName(GetZoneNameById(981))
                 worldMapListing.houseTourPingX = 0.4457
@@ -712,7 +709,7 @@ function BMU.createTable(args)
 	if not noOwnHouses and BMU_savedVarsAcc.showHouseTours then
         -- The cache is displayed immediately. A lightweight local ID comparison
         -- starts a query only for houses introduced since the last completed scan.
-        if not BMU.houseTourSearchPending and BMU.checkHouseTourCacheForNewHouses then
+        if not BMU.houseTourSearchPending then
             BMU.checkHouseTourCacheForNewHouses()
         end
 		local houseTourListings = BMU.houseTourListings or {}
@@ -1388,16 +1385,14 @@ function BMU.getNumSetCollectionProgressPieces(zoneId, category, parentZoneId)
 	local workingZoneId = nil
 
 	if BMU.LibSets and BMU.LibSets.GetNumItemSetCollectionZoneUnlockedPieces then
-		-- catch possible exceptions | pcall returns false if function call fails, otherwise true
-		if pcall(function() BMU.LibSets.GetNumItemSetCollectionZoneUnlockedPieces(zoneId) end) then
-			numUnlocked, numTotal = BMU.LibSets.GetNumItemSetCollectionZoneUnlockedPieces(zoneId)
+		numUnlocked, numTotal = BMU.LibSets.GetNumItemSetCollectionZoneUnlockedPieces(zoneId)
+		if numUnlocked and numTotal then
 			workingZoneId = zoneId
 		end
 
 		if not (numUnlocked and numTotal) and (category == BMU_ZONE_CATEGORY_DELVE or category == BMU_ZONE_CATEGORY_PUBDUNGEON) and parentZoneId then
-			-- catch possible exceptions | pcall returns false if function call fails, otherwise true
-			if pcall(function() BMU.LibSets.GetNumItemSetCollectionZoneUnlockedPieces(parentZoneId) end) then
-				numUnlocked, numTotal = BMU.LibSets.GetNumItemSetCollectionZoneUnlockedPieces(parentZoneId)
+			numUnlocked, numTotal = BMU.LibSets.GetNumItemSetCollectionZoneUnlockedPieces(parentZoneId)
+			if numUnlocked and numTotal then
 				workingZoneId = parentZoneId
 			end
 		end
@@ -2715,7 +2710,7 @@ function BMU.applyHouseFixedMapData(entry)
         -- Fargrave map (2119), while 1282 remains the exact pin/context zone.
         entry.houseTourMapId = fixed.mapId
     else
-        entry.houseTourMapId = GetMapIdByZoneId and GetMapIdByZoneId(fixed.zoneId) or entry.houseTourMapId
+        entry.houseTourMapId = GetMapIdByZoneId(fixed.zoneId) or entry.houseTourMapId
     end
 
     entry.houseTourPingX = fixed.x
@@ -2764,21 +2759,17 @@ end
 -- provide the better travel option (both inside AND outside).
 function BMU.getOwnedHouseIdsForHouseTours()
     local ownedHouseIds = {}
+    local ownedHouses
 
-    local ownedHouses = {}
+    -- Keep the same platform-specific API calls already used by BMU's own-house
+    -- list. These are native ESO APIs, so they do not need pcall wrappers.
     if BMU_IsNotKeyboard() then
-        if ZO_COLLECTIBLE_DATA_MANAGER and ZO_CollectibleCategoryData and ZO_CollectibleData then
-            local ok, result = pcall(function()
-                return ZO_COLLECTIBLE_DATA_MANAGER:GetAllCollectibleDataObjects(
-                    { ZO_CollectibleCategoryData.IsHousingCategory },
-                    { ZO_CollectibleData.IsUnlocked }
-                )
-            end)
-            if ok and result then ownedHouses = result end
-        end
-    elseif COLLECTIONS_BOOK_SINGLETON and type(COLLECTIONS_BOOK_SINGLETON.GetOwnedHouses) == "function" then
-        local ok, result = pcall(COLLECTIONS_BOOK_SINGLETON.GetOwnedHouses, COLLECTIONS_BOOK_SINGLETON)
-        if ok and result then ownedHouses = result end
+        ownedHouses = ZO_COLLECTIBLE_DATA_MANAGER:GetAllCollectibleDataObjects(
+            { ZO_CollectibleCategoryData.IsHousingCategory },
+            { ZO_CollectibleData.IsUnlocked }
+        )
+    else
+        ownedHouses = COLLECTIONS_BOOK_SINGLETON:GetOwnedHouses()
     end
 
     for _, house in pairs(ownedHouses) do
@@ -2805,45 +2796,15 @@ end
 function BMU.getAllHouseTourHouseIds()
     local houseIds = {}
     local seen = {}
-    local allHouses = nil
+    local allHouses = ZO_COLLECTIBLE_DATA_MANAGER:GetAllCollectibleDataObjects(
+        { ZO_CollectibleCategoryData.IsHousingCategory }
+    )
 
-    if ZO_COLLECTIBLE_DATA_MANAGER and ZO_CollectibleCategoryData and ZO_CollectibleData then
-        local ok, result = pcall(function()
-            return ZO_COLLECTIBLE_DATA_MANAGER:GetAllCollectibleDataObjects(
-                { ZO_CollectibleCategoryData.IsHousingCategory }
-            )
-        end)
-        if ok and result then
-            allHouses = result
-        end
-    end
-
-    if not allHouses and COLLECTIONS_BOOK_SINGLETON then
-        local method = COLLECTIONS_BOOK_SINGLETON.GetAllCollectibleDataObjects
-        if type(method) == "function" then
-            local ok, result = pcall(method, COLLECTIONS_BOOK_SINGLETON)
-            if ok and result then
-                allHouses = result
-            end
-        end
-    end
-
-    if allHouses then
-        for _, house in pairs(allHouses) do
-            local houseId
-            if house then
-                if type(house.GetReferenceId) == "function" then
-                    local ok, result = pcall(house.GetReferenceId, house)
-                    if ok then
-                        houseId = result
-                    end
-                end
-                houseId = houseId or house.houseId
-            end
-            if houseId and houseId > 0 and not seen[houseId] then
-                seen[houseId] = true
-                table.insert(houseIds, houseId)
-            end
+    for _, house in pairs(allHouses) do
+        local houseId = house:GetReferenceId()
+        if houseId and houseId > 0 and not seen[houseId] then
+            seen[houseId] = true
+            table.insert(houseIds, houseId)
         end
     end
 
@@ -2851,10 +2812,9 @@ function BMU.getAllHouseTourHouseIds()
     return houseIds
 end
 
--- Apply the House Tours house-ID filter without hard-coding one particular
--- internal filter method name. The exact filter object is maintained by ESO,
--- so we prefer its bulk setter and fall back to the public-looking add/remove
--- variants used by different client revisions.
+-- Keep House Tours house-ID filter compatibility probing isolated here.
+-- The concrete runtime setter still needs confirmation against each supported
+-- client; do not add more guessed method names outside this adapter.
 function BMU.setHouseTourHouseIdFilters(filters, houseIds)
     if not filters then
         return false, "no filters"
@@ -3333,9 +3293,9 @@ function BMU.onHouseTourSearchComplete(searchState, listingType)
                         houseNameFormatted   = houseNameFormatted,
                         nickName             = nickName,
                         mapIndex             = BMU_getMapIndex(houseZoneId),
-                        mapId                = GetMapIdByZoneId and GetMapIdByZoneId(parentZoneId) or nil,
+                        mapId                = GetMapIdByZoneId(parentZoneId),
                         houseTourMapZoneId   = parentZoneId,
-                        houseTourMapId       = GetMapIdByZoneId and GetMapIdByZoneId(parentZoneId) or nil,
+                        houseTourMapId       = GetMapIdByZoneId(parentZoneId),
                         houseTourContextZoneId = parentZoneId,
                         houseTourPingX      = nil,
                         houseTourPingZ      = nil,

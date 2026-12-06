@@ -3074,9 +3074,7 @@ function BMU.clickOnHouseName(button, record)
         if record and record.isHouseTour then
             AddCustomScrollableMenuDivider()
             AddCustomScrollableMenuEntry(BMU_SI_Get(SI_TELE_UI_HOUSE_TOURS_RELOAD), function()
-                if BMU.resetHouseTourCacheAndRefresh then
-                    BMU.resetHouseTourCacheAndRefresh()
-                end
+                BMU.resetHouseTourCacheAndRefresh()
             end)
         end
 

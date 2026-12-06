@@ -502,7 +502,7 @@ function Entry_Class_House:GetLabels()
 	if BMU.savedVarsChar.houseNickNames and self.nickName then
 	  name = self.nickName
 	end
-	if self.isHouseTour and BMU.cleanHouseTourZoneName then
+	if self.isHouseTour then
 		name = BMU.cleanHouseTourZoneName(name)
 	end
 
@@ -510,7 +510,7 @@ function Entry_Class_House:GetLabels()
 	-- The parentZoneName is still kept for map/teleport context, especially for
 	-- houses whose map is displayed on the parent world map.
 	local houseTourZoneName = self.isHouseTour and self.zoneName or self.parentZoneName
-	if self.isHouseTour and BMU.cleanHouseTourZoneName then
+	if self.isHouseTour then
 		houseTourZoneName = BMU.cleanHouseTourZoneName(houseTourZoneName)
 	end
 	return BMU.colorizeText(name, self.textColorZoneName), (houseTourZoneName or nil)

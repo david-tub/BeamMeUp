@@ -162,48 +162,37 @@ local bankIconStr20                 = BMU_textures["bankStr20"]
 	-- end
 -- end
 
--- format zone name and removes articles (if enabled)
+-- Leading articles are removed only when explicitly requested (e.g. for matching
+-- zone names against map POIs). The original names remain unchanged in the UI.
+local leadingArticlesByLanguage = {
+	en = { "the " },
+	de = { "der ", "die ", "das ", "den ", "dem ", "des " },
+	fr = { "de la ", "de l'", "de l’", "le ", "la ", "les ", "du ", "des ", "l'", "l’" },
+	es = { "los ", "las ", "del ", "al ", "el ", "la ", "lo " },
+	it = { "dello ", "della ", "delle ", "degli ", "dell'", "dell’", "del ", "dei ", "il ", "lo ", "la ", "gli ", "le ", "i ", "l'", "l’" },
+	br = { "dos ", "das ", "nos ", "nas ", "aos ", "ao ", "do ", "da ", "no ", "na ", "os ", "as ", "o ", "a ", "à ", "às " },
+}
+
 function BMU.formatName(unformatted, flag)
-
-	local formatted = ""
-
 	if unformatted == nil or unformatted == "" then
-		return formatted
+		return ""
 	end
 
-	if not flag then
-		-- normal format
-		formatted = zo_strformat(formatStringFirstUppercase, unformatted)
-	else
-		-- remove all articles
-		if BMU.lang == "en" then
-			if "The " == string_sub(unformatted, 1, 4) then
-				-- remove "The " in the beginning
-				formatted = string_sub(unformatted, 5)
-			else
-				-- no "The " to remove
-				formatted = unformatted
-			end
-
-		elseif BMU.lang == "de" or BMU.lang == "fr" then
-			if string_match(unformatted, ".*^") ~= nil then
-				-- remove German and French articles
-				formatted = string_match(unformatted, ".*^")
-				-- and cut last character
-				if formatted ~= nil then
-					formatted = string_sub(formatted, 1, -2)
-				else
-					formatted = ""
+	local formatted = unformatted
+	if flag then
+		-- Match articles case-insensitively, but preserve the original spelling of
+		-- the remaining name. Require a word boundary (space) or apostrophe so
+		-- names merely beginning with the same letters are not shortened.
+		local articles = leadingArticlesByLanguage[BMU.lang]
+		if articles then
+			local lowerName = string_lower(unformatted)
+			for i = 1, #articles do
+				local article = articles[i]
+				if string_sub(lowerName, 1, #article) == article then
+					formatted = string_sub(unformatted, #article + 1)
+					break
 				end
-			else
-				-- nothing to format (DE, FR)
-				formatted = unformatted
 			end
-
-		else
-			-- unsupported language -> use game format
-			--formatted = zo_strformat(formatStringFirstUppercase, unformatted)
-			formatted = unformatted
 		end
 	end
 

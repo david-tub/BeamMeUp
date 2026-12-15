@@ -2577,20 +2577,29 @@ function BMU.clickOnZoneName(button, record)
 					e.normalizedX, e.normalizedZ, e.poiPinType, e.icon, e.isShownInCurrentMap, e.linkedCollectibleIsLocked = GetPOIMapInfo(zoneIndex, i)
 					e.objectiveName, e.objectiveLevel, e.startDescription, e.finishedDescription = GetPOIInfo(zoneIndex, i)
 
-					-- because of inconsistency with zone names coming from API and coming from map (POI), we have to test all 4 cases / combinations
+					-- POI names and house names are not consistent about leading articles.
+					-- Try both forms on both sides so articles never prevent a valid match.
 					local objectiveNameWithArticle = string_lower(BMU_formatName(e.objectiveName, false))
+					local objectiveNameWithoutArticle = string_lower(BMU_formatName(e.objectiveName, true))
 					local zoneNameWithArticle = string_lower(BMU_formatName(toSearch, false))
-					--local objectiveNameWithoutArticle = string_lower(BMU_formatName(e.objectiveName, true))
-					local zoneNameWithoutArcticle = string_lower(BMU_formatName(toSearch, true))
+					local zoneNameWithoutArticle = string_lower(BMU_formatName(toSearch, true))
 
 					-- solve bug with "-"
 					if zoneNameWithArticle ~= nil then
 						zoneNameWithArticle = string_gsub(zoneNameWithArticle, "-", "--")
 					end
+					if zoneNameWithoutArticle ~= nil then
+						zoneNameWithoutArticle = string_gsub(zoneNameWithoutArticle, "-", "--")
+					end
 
 					local iconLower = string_lower(e.icon)
-					-- check (if zoneNameWithArticle is found in objectiveNameWithArticle) or if (zoneNameWithoutArcticle is found in objectiveNameWithArticle) AND objective has no wayshrine or portal icon (to prevent matches with wayshrines and dolmen)
-					if (BMU_isWholeWordInString(objectiveNameWithArticle, zoneNameWithArticle) or BMU_isWholeWordInString(objectiveNameWithArticle, zoneNameWithoutArcticle)) and not string_match(iconLower, "wayshrine") and not string_match(iconLower, "portal") then
+					-- Match with articles retained or removed on either side, but never
+					-- accept wayshrines or portals as house/POI destinations.
+					if (BMU_isWholeWordInString(objectiveNameWithArticle, zoneNameWithArticle)
+						or BMU_isWholeWordInString(objectiveNameWithArticle, zoneNameWithoutArticle)
+						or BMU_isWholeWordInString(objectiveNameWithoutArticle, zoneNameWithArticle)
+						or BMU_isWholeWordInString(objectiveNameWithoutArticle, zoneNameWithoutArticle))
+						and not string_match(iconLower, "wayshrine") and not string_match(iconLower, "portal") then
 						normalizedX = e.normalizedX
 						normalizedZ = e.normalizedZ
 						break

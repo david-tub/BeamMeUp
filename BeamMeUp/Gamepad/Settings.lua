@@ -349,6 +349,7 @@ function CS.SetupOptionsMenu(index) --index == Addon name
               tooltip = BMU_SI_get(SI_TELE_SETTINGS_HIDE_OWN_HOUSES_TOOLTIP) .. " [DEFAULT: " .. tostring(BMU_DefaultsAccount["hideOwnHouses"]) .. "]",
               getFunction = function() return BMU_savedVarsAcc.hideOwnHouses end,
               setFunction = function(value) BMU_savedVarsAcc.hideOwnHouses = value end,
+			  disabled = function() return BMU_savedVarsAcc.onlyMaps end,
 			  default = BMU_DefaultsAccount["hideOwnHouses"],
 			           },
 			           {
@@ -357,6 +358,7 @@ function CS.SetupOptionsMenu(index) --index == Addon name
               tooltip = BMU_SI_get(SI_TELE_SETTINGS_HIDE_HOUSE_TOUR_HOUSES_TOOLTIP) .. " [DEFAULT: " .. tostring(BMU_DefaultsAccount["hideHouseTourHouses"]) .. "]",
               getFunction = function() return BMU_savedVarsAcc.hideHouseTourHouses end,
               setFunction = function(value) BMU_savedVarsAcc.hideHouseTourHouses = value end,
+			  disabled = function() return BMU_savedVarsAcc.onlyMaps end,
 			  default = BMU_DefaultsAccount["hideHouseTourHouses"],
          },
 		 {

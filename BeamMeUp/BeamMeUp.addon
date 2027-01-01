@@ -1,13 +1,14 @@
 ## Title: |cd5b526BeamMeUp|r - Teleporter
-## Description: Free fast travel to available players from your friend list, guilds and group. Authors who contributed to the development of the addon in its current form: Baertram, Treuce, IsJustaGhost (Gamepad UI), Saranicole1980 (Console/Gamepad integration)
+## Description: Free fast travel to available players from your friend list, guilds and group. Authors who contributed to the development of the addon in its current form: Baertram, Treuce, IsJustaGhost (Gamepad UI), Saranicole1980 (Console/Gamepad integration), Altorus13
 ## Author: DeadSoon, Gamer1986PAN and others (see description)
-## APIVersion: 101050 101051
+## APIVersion: 101051 101052
 ## SavedVariables: BeamMeUp_SV
-## Version: 4.0.5
-## AddOnVersion: 405
+## Version: 4.1.0
+## AddOnVersion: 410
 ## IsLibrary: false
-## DependsOn: LibAddonMenu-2.0>=41 LibHarvensAddonSettings>=20102
-## PCDependsOn: LibZone>=0896 LibScrollableMenu>=020401
+## DependsOn: LibAddonMenu-2.0>=43 LibHarvensAddonSettings>=20102
+## ConsoleDependsOn: LibZone>=0899
+## PCDependsOn: LibZone>=0899 LibScrollableMenu>=020408
 ## OptionalDependsOn: LibCustomMenu LibSlashCommander LibSets LibMapPing LibChatMenuButton PortToFriendsHouse BanditsUserInterface MorrowindStyleUI
 
 ## Core translation files

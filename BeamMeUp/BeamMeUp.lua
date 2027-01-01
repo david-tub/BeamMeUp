@@ -829,8 +829,6 @@ local function OnAddOnLoaded(eventCode, addOnName)
 
     teleporterVars.isAddonLoaded = true
     
-    local anchorOnMap = not BMU_IsNotKeyboard()
-    local showOpenButtonOnMap = not BMU_IsNotKeyboard()
     local showHouseToursGamepad = not BMU_IsNotKeyboard()
 
     BMU.DefaultsAccount = {
@@ -840,7 +838,7 @@ local function OnAddOnLoaded(eventCode, addOnName)
 		["pos_y"] = 63,
 		["anchorMapOffset_x"] = 0,
 		["anchorMapOffset_y"] = 0,
-		["anchorOnMap"] = anchorOnMap,
+		["anchorOnMap"] = true,
         ["ShowOnMapOpen"] = true,
 		["HideOnMapClose"] = true,
         ["AutoPortFreq"]  = 300,
@@ -876,7 +874,7 @@ local function OnAddOnLoaded(eventCode, addOnName)
 		["surveyMapsNotification"] = false,
 		["infoFavoritePlayerStatusNotification"] = false, -- false = not yet read
 		["infoSurveyMapsNotification"] = false, -- false = not yet read
-		["showOpenButtonOnMap"] = showOpenButtonOnMap,
+		["showOpenButtonOnMap"] = true,
 		["surveyMapsNotificationSound"] = true,
 		["wayshrineTravelAutoConfirm"] = false,
 		["currentZoneAlwaysTop"] = false,

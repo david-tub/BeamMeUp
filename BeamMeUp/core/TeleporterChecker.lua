@@ -695,7 +695,7 @@ function BMU.createTable(args)
 	
 	-- 5b. House Tours shared houses (inserted before zones without players)
 	-- Skip entirely when the user disabled House Tour houses display in the settings menu
-	if not noOwnHouses and BMU_savedVarsAcc.showHouseTours then
+	if not noOwnHouses and not BMU_savedVarsAcc.hideHouseTourHouses then
         -- The cache is displayed immediately. A lightweight local ID comparison
         -- starts a query only for houses introduced since the last completed scan.
         if not BMU.houseTourSearchPending then
@@ -3068,7 +3068,7 @@ end
 -- usable while that small batch runs in the background.
 function BMU.checkHouseTourCacheForNewHouses()
     local savedVars = BMU.savedVarsAcc
-    if not savedVars or not savedVars.showHouseTours or not HOUSE_TOURS_SEARCH_MANAGER then
+    if not savedVars or savedVars.hideHouseTourHouses or not HOUSE_TOURS_SEARCH_MANAGER then
         return false
     end
     if BMU.houseTourSearchPending or BMU.houseTourCacheCheckedThisSession then
@@ -3169,7 +3169,7 @@ function BMU.houseTourJumpFailed(eventCode, jumpResult)
     end
 
     zo_callLater(function()
-        if BMU.savedVarsAcc and BMU.savedVarsAcc.showHouseTours then
+        if BMU.savedVarsAcc and not BMU.savedVarsAcc.hideHouseTourHouses then
             BMU.RefreshHouseTours("replace")
         end
     end, 500)
@@ -3185,7 +3185,7 @@ function BMU.startQueuedHouseTourRefresh()
 
     BMU.houseTourRefreshAfterCurrent = nil
     zo_callLater(function()
-        if BMU.savedVarsAcc and BMU.savedVarsAcc.showHouseTours and HOUSE_TOURS_SEARCH_MANAGER then
+        if BMU.savedVarsAcc and not BMU.savedVarsAcc.hideHouseTourHouses and HOUSE_TOURS_SEARCH_MANAGER then
             if not BMU.houseTourSearchPending then
                 BMU.RequestHouseTourSearch(HOUSE_TOURS_LISTING_TYPE_BROWSE, queuedRefreshMode)
             else

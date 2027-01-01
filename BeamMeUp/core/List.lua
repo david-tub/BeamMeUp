@@ -3010,7 +3010,7 @@ local function addCommonContextMenuEntries(button, record)
 	}
 	-- Houses / House Tours
 	local numHouseTourHouses = BMU.houseTourListings and #BMU.houseTourListings or 0
-	local showHouseTourFilter = BMU.savedVarsAcc.showHouseTours and numHouseTourHouses > 0
+	local showHouseTourFilter = not BMU.savedVarsAcc.hideHouseTourHouses and numHouseTourHouses > 0
 	if numOwnHouses > 0 or showHouseTourFilter then
 		entries_filter[#entries_filter+1] = {
 			label = GetString(SI_MAPFILTER18), --"Houses",
@@ -3046,7 +3046,7 @@ local function addCommonContextMenuEntries(button, record)
 				checked = function() return BMU.var.choosenListPlayerFilter == BMU_SOURCE_INDEX_HOUSE_TOUR end,
 				icon = function() return BMU_checkIfContextMenuIconShouldShow("houseBtn") end,
 				enabled = function()
-					return BMU.savedVarsAcc.showHouseTours and numHouseTourHouses > 0
+					return not BMU.savedVarsAcc.hideHouseTourHouses and numHouseTourHouses > 0
 				end,
 			}
 		end

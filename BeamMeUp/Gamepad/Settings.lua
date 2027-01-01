@@ -353,11 +353,11 @@ function CS.SetupOptionsMenu(index) --index == Addon name
 			           },
 			           {
               type = LHAS.ST_CHECKBOX,
-              label = BMU_SI_get(SI_TELE_SETTINGS_SHOW_HOUSE_TOURS),
-              tooltip = BMU_SI_get(SI_TELE_SETTINGS_SHOW_HOUSE_TOURS_TOOLTIP) .. " [DEFAULT: " .. tostring(BMU_DefaultsAccount["showHouseTours"]) .. "]",
-              getFunction = function() return BMU_savedVarsAcc.showHouseTours end,
-              setFunction = function(value) BMU_savedVarsAcc.showHouseTours = value end,
-			  default = BMU_DefaultsAccount["showHouseTours"],
+              label = BMU_SI_get(SI_TELE_SETTINGS_HIDE_HOUSE_TOUR_HOUSES),
+              tooltip = BMU_SI_get(SI_TELE_SETTINGS_HIDE_HOUSE_TOUR_HOUSES_TOOLTIP) .. " [DEFAULT: " .. tostring(BMU_DefaultsAccount["hideHouseTourHouses"]) .. "]",
+              getFunction = function() return BMU_savedVarsAcc.hideHouseTourHouses end,
+              setFunction = function(value) BMU_savedVarsAcc.hideHouseTourHouses = value end,
+			  default = BMU_DefaultsAccount["hideHouseTourHouses"],
          },
 		 {
               type = LHAS.ST_LABEL,

@@ -585,11 +585,11 @@ local function SetupOptionsMenu(addonName) --index == Addon name                
          },
 			 {
               type = "checkbox",
-              name = BMU_SI_Get(SI_TELE_SETTINGS_SHOW_HOUSE_TOURS),
-              tooltip = BMU_SI_Get(SI_TELE_SETTINGS_SHOW_HOUSE_TOURS_TOOLTIP) .. " [DEFAULT: " .. tos(BMU_DefaultsPerAccount["showHouseTours"]) .. "]",
-              getFunc = function() return BMU_SVAcc.showHouseTours end,
-              setFunc = function(value) BMU_SVAcc.showHouseTours = value end,
-			  default = BMU_DefaultsPerAccount["showHouseTours"],
+              name = BMU_SI_Get(SI_TELE_SETTINGS_HIDE_HOUSE_TOUR_HOUSES),
+              tooltip = BMU_SI_Get(SI_TELE_SETTINGS_HIDE_HOUSE_TOUR_HOUSES_TOOLTIP) .. " [DEFAULT: " .. tos(BMU_DefaultsPerAccount["hideHouseTourHouses"]) .. "]",
+              getFunc = function() return BMU_SVAcc.hideHouseTourHouses end,
+              setFunc = function(value) BMU_SVAcc.hideHouseTourHouses = value end,
+			  default = BMU_DefaultsPerAccount["hideHouseTourHouses"],
 			  submenu = "bl",
          },
 		 {

@@ -828,8 +828,6 @@ local function OnAddOnLoaded(eventCode, addOnName)
 	teleporterVars.version = tostring(GetAddonVersionFromManifest())
 
     teleporterVars.isAddonLoaded = true
-    
-    local showHouseToursGamepad = not BMU_IsNotKeyboard()
 
     BMU.DefaultsAccount = {
 		["pos_MapScene_x"] = -15,
@@ -848,7 +846,7 @@ local function OnAddOnLoaded(eventCode, addOnName)
 		["hidePVP"] = true,
 		["hideClosedDungeons"] = true,
 		["hideHouses"] = false,
-		["showHouseTours"] = showHouseToursGamepad,
+		["hideHouseTourHouses"] = false,
 		["hideDelves"] = false,
 		["hidePublicDungeons"] = false,
 		["savedGold"] = 0,

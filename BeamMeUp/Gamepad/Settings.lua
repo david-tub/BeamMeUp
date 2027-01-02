@@ -46,11 +46,29 @@ function CS.SetupOptionsMenu(index) --index == Addon name
     local BMU_savedVarsServ = BMU.savedVarsServ
     local BMU_DefaultsAccount = BMU.DefaultsAccount
     local BMU_getIndexFromValue = BMU.getIndexFromValue
+	local BMU_formatName = BMU.BMU.formatName
 
     CS.SettingsPanel = LHAS:AddAddon(BMU.var.appName .. "Options", {
       allowDefaults = false,  -- Show "Reset to Defaults" button
       allowRefresh = false    -- Enable automatic control updates
     })
+
+	-- retreive most ported zones for statistic
+	local portCounterPerZoneSorted = {}
+	for index, value in pairs(BMU_savedVarsAcc.portCounterPerZone) do
+		table.insert(portCounterPerZoneSorted, {["zoneId"]=index, ["count"]=value})
+	end
+	-- sort by counts
+	table.sort(portCounterPerZoneSorted, function(a, b) return a["count"] > b["count"] end)
+	-- build text block
+	local mostPortedZonesText = ""
+	for i=1, 10 do
+		if portCounterPerZoneSorted[i] == nil then
+			mostPortedZonesText = mostPortedZonesText .. "\n"
+		else
+			mostPortedZonesText = mostPortedZonesText .. BMU_formatName(GetZoneNameById(portCounterPerZoneSorted[i]["zoneId"])) .. " (" .. portCounterPerZoneSorted[i]["count"] .. ")\n"
+		end
+	end
 
     local optionsData = {
          {
@@ -613,7 +631,86 @@ function CS.SetupOptionsMenu(index) --index == Addon name
 								end
 								BMU.printToChat("ALL COUNTERS RESETTET!")
 						end,
-			           }
+		},
+
+	     {
+              type = "description",
+              text = BMU_SI_Get(SI_TELE_SETTINGS_INSTALLED_SCINCE),
+			  width = "half",
+			  submenu = "stats",
+         },
+	     {
+              type = "description",
+              text = tos(os.date('%Y/%m/%d', BMU_savedVarsAcc.initialTimeStamp)),
+			  width = "half",
+			  submenu = "stats",
+         },
+	     {
+              type = "description",
+              text = BMU_SI_Get(SI_TELE_UI_TOTAL_PORTS),
+			  width = "half",
+			  submenu = "stats",
+         },
+	     {
+              type = "description",
+			-- NOTE: "text" parameter must always be string since LAM2 do not handle integer values correctly
+              text = tos(BMU.formatGold(BMU_savedVarsAcc.totalPortCounter)),
+			  width = "half",
+			  submenu = "stats",
+         },
+	     {
+              type = "description",
+              text = BMU_SI_Get(SI_TELE_UI_GOLD),
+			  width = "half",
+			  submenu = "stats",
+         },
+	     {
+              type = "description",
+              text = tos(BMU.formatGold(BMU_savedVarsAcc.savedGold)),
+			  width = "half",
+			  submenu = "stats",
+         },
+	     {
+              type = "description",
+              text = BMU_SI_Get(SI_TELE_SETTINGS_MOST_PORTED_ZONES),
+			  width = "half",
+			  submenu = "stats",
+         },
+	     {
+              type = "description",
+              text = mostPortedZonesText,
+			  width = "half",
+			  submenu = "stats",
+         },
+	     {
+              type = "description",
+              text = "A huge thank you to everyone who helped shape this addon! Whether you shared great ideas, joined the discussions, reported bugs, or contributed code and solutions — this project wouldn't be what it is today without your support!",
+			  submenu = "credits",
+         },
+	     {
+              type = "description",
+              text =
+			  	"Coding & Technical Solutions\n" ..
+			  	BMU_colorizeText("Baertram, Altorus13, Treuce, igx31", "gold") ..
+				"\n\nGamepad & Console Integration\n" ..
+			  	BMU_colorizeText("Saranicole1980, IsJustaGhost", "gold") ..
+				"\n\nTranslations\n" ..
+				BMU_colorizeText("Hypnos882382, Provision, TGCGeek, Oakiyo, igx31, Siegtime, shinntarou, DoubleMean, KLISK, M-ree, bopogatop, Th3M3nT0r, Jarogniewa, Sairiin, Telmatoscopus, Kushina, Whasabi, Damifan\n", "gold") ..
+				"\n\nCommunity\n" ..
+			  	"And thank you to everyone else who shared ideas, feedback, and discussions along the way — even if your name isn't listed here, your support is truly appreciated!",
+			  width = "half",
+			  submenu = "credits",
+         },
+		 {
+              type = "divider",
+			  submenu = "credits",
+         },
+	     {
+              type = "description",
+              text = "AI tools were used to assist with parts of the latest releases (such as coding support, refactoring, and text). Every change was reviewed, tested, and verified by us to ensure code quality, security, and full compatibility with the addon's design.",
+			  submenu = "credits",
+         },
+
     }
     CS.SettingsPanel:AddSettings(optionsData)
 end

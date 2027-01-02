@@ -1101,10 +1101,6 @@ local function SetupOptionsMenu(addonName) --index == Addon name                
               text = "A huge thank you to everyone who helped shape this addon! Whether you shared great ideas, joined the discussions, reported bugs, or contributed code and solutions — this project wouldn't be what it is today without your support!",
 			  submenu = "credits",
          },
-		 {
-              type = "divider",
-			  submenu = "credits",
-         },
 	     {
               type = "description",
               text =
@@ -1117,6 +1113,15 @@ local function SetupOptionsMenu(addonName) --index == Addon name                
 				"\n\nCommunity\n" ..
 			  	"And thank you to everyone else who shared ideas, feedback, and discussions along the way — even if your name isn't listed here, your support is truly appreciated!",
 			  width = "half",
+			  submenu = "credits",
+         },
+		 {
+              type = "divider",
+			  submenu = "credits",
+         },
+	     {
+              type = "description",
+              text = "AI tools were used to assist with parts of the latest releases (such as coding support, refactoring, and text). Every change was reviewed, tested, and verified by us to ensure code quality, security, and full compatibility with the addon's design.",
 			  submenu = "credits",
          },
     }

@@ -48,6 +48,7 @@ local strings = {
 ["SI_TELE_UI_TOGGLE_TRIALS"] = "Provações",
 ["SI_TELE_UI_TOGGLE_ENDLESS_DUNGEONS"] = "Masmorra Infinita",
 ["SI_TELE_UI_TOGGLE_GROUP_DUNGEONS"] = "Masmorras em Grupo",
+["SI_TELE_UI_TOGGLE_SOLO_DUNGEONS"] = "Solo Dungeons",
 ["SI_TELE_UI_TOGGLE_SORT_ACRONYM"] = "Classificar por acrônimo",
 ["SI_TELE_UI_DAYS_LEFT"] = "%d dias",
 ["SI_TELE_UI_TOGGLE_UPDATE_NAME"] = "Mostrar nome da atualização",

@@ -43,6 +43,7 @@ local strings = {
     ["SI_TELE_UI_TOGGLE_GROUP_ARENAS	 "] = "Arènes de groupe",
     ["SI_TELE_UI_TOGGLE_TRIALS			 "] = "Épreuves",
     ["SI_TELE_UI_TOGGLE_ENDLESS_DUNGEONS "] = "Donjons infinis",
+    ["SI_TELE_UI_TOGGLE_SOLO_DUNGEONS    "] = "Solo Dungeons",
     ["SI_TELE_UI_TOGGLE_GROUP_DUNGEONS	 "] = "Donjons de groupe",
     ["SI_TELE_UI_TOGGLE_SORT_ACRONYM	 "] = "Tri par acronyme",
     ["SI_TELE_UI_DAYS_LEFT				 "] = "%d jours",

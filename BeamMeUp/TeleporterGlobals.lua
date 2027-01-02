@@ -218,6 +218,7 @@ local dungeonType_endlessDungeon			= "showEndlessDungeons"
 local dungeonType_soloArena					= "showArenas"
 local dungeonType_groupArena				= "showGroupArenas"
 local dungeonType_trial						= "showTrials"
+local dungeonType_soloDungeon				= "showSoloDungeons"
 local dungeonType_groupDungeon				= "showDungeons"
 teleporterVars.dungeonsData = {
 	dungeonTypes = {
@@ -225,11 +226,12 @@ teleporterVars.dungeonsData = {
 		dungeonType_soloArena,
 		dungeonType_groupArena,
 		dungeonType_trial,
+		dungeonType_soloDungeon,
 		dungeonType_groupDungeon,
 	},
 	dungeonTypesHeader = dungeonTypesHeader,
-	dungeonTypeNames = { BMU_SI_Get(SI_TELE_UI_TOGGLE_ENDLESS_DUNGEONS), BMU_SI_Get(SI_TELE_UI_TOGGLE_ARENAS), BMU_SI_Get(SI_TELE_UI_TOGGLE_GROUP_ARENAS), BMU_SI_Get(SI_TELE_UI_TOGGLE_TRIALS), BMU_SI_Get(SI_TELE_UI_TOGGLE_GROUP_DUNGEONS)},
-	dungeonTypeTextures	= { "endlessDungeon" ,"arena", "groupArena", "trial", "groupDungeon" },
+	dungeonTypeNames = { BMU_SI_Get(SI_TELE_UI_TOGGLE_ENDLESS_DUNGEONS), BMU_SI_Get(SI_TELE_UI_TOGGLE_ARENAS), BMU_SI_Get(SI_TELE_UI_TOGGLE_GROUP_ARENAS), BMU_SI_Get(SI_TELE_UI_TOGGLE_TRIALS), BMU_SI_Get(SI_TELE_UI_TOGGLE_SOLO_DUNGEONS), BMU_SI_Get(SI_TELE_UI_TOGGLE_GROUP_DUNGEONS)},
+	dungeonTypeTextures	= { "endlessDungeon" ,"arena", "groupArena", "trial", "soloDungeon", "groupDungeon" },
 }
 --Treasure maps
 local treasureType_Treasure = "treasure"
@@ -415,6 +417,8 @@ local BMU_textures = {
 	raidDungeonBtnOver = BMU_MediaPath .. "poi_raiddungeon_complete_over.dds",
 	endlessDungeonBtn = BMU_MediaPath .. "poi_endlessdungeon_complete.dds",
 	endlessDungeonBtnOver = BMU_MediaPath .. "poi_endlessdungeon_complete_over.dds",
+	soloDungeonBtn = BMU_MediaPath .. "solodungeon.dds",
+	soloDungeonBtnOver = BMU_MediaPath .. "solodungeon_over.dds",
 	groupZonesBtn = BMU_MediaPath .. "poi_groupdelve_complete.dds",
 	groupZonesBtnOver = BMU_MediaPath .. "poi_groupdelve_complete_over.dds",
 	groupLeaderBtn             = BMU_MediaPath .. "lfg_leader_icon.dds",
@@ -684,8 +688,11 @@ BMU.blacklistSoloArenas = {677, 1227}
 -- Group Arenas -- https://en.uesp.net/wiki/Online:Arenas (Dragonstar, BlackRose Prison)
 BMU.blacklistGroupArenas = {635, 1082}
 
--- Endless Dungeons -- Endless Archive
-BMU.blacklistEndlessDungeons = {1436}
+-- Endless Dungeons -- special solo or group Instances (Infinite Archive & Nowhere Vault)
+BMU.blacklistEndlessDungeons = {1436, 1436}
+
+-- Solo Dungeons -- solo instances of the regular group dungeons
+BMU.blacklistSoloDungeons = {1592, 1593}
 
 --------
 
@@ -696,7 +703,7 @@ BMU.blacklistHouses = {940, 942, 941, 939, 938, 937, 859, 858, 878, 868, 869, 87
 
 ----------------------------------------- Whitelists
 
--- special Whitelist just for group members: Group Arenas, Group Dungeons in Craglorn, 4 men Group Dungeons, 12 men Group Dungeons
+-- special Whitelist just for group members: Group Arenas, Group Dungeons in Craglorn, 4 men Group Dungeons, 12 men Group Dungeons, special Solo/Group instances
 BMU.whitelistGroupMembers = BMU_mergeTables(BMU.blacklistGroupArenas, BMU.blacklistGroupZones, BMU.blacklistGroupDungeons, BMU.blacklistRaids, BMU.blacklistEndlessDungeons)
 									
 

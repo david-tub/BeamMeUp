@@ -71,6 +71,7 @@ local BMU_ZONE_CATEGORY_HOUSE = BMU.ZONE_CATEGORY_HOUSE
 local BMU_ZONE_CATEGORY_GRPDUNGEON = BMU.ZONE_CATEGORY_GRPDUNGEON
 local BMU_ZONE_CATEGORY_TRAIL = BMU.ZONE_CATEGORY_TRAIL
 local BMU_ZONE_CATEGORY_ENDLESSD = BMU.ZONE_CATEGORY_ENDLESSD
+local BMU_ZONE_CATEGORY_SOLODUNGEON = BMU.ZONE_CATEGORY_SOLODUNGEON
 local BMU_ZONE_CATEGORY_GRPZONES = BMU.ZONE_CATEGORY_GRPZONES
 local BMU_ZONE_CATEGORY_GRPARENA = BMU.ZONE_CATEGORY_GRPARENA
 local BMU_ZONE_CATEGORY_SOLOARENA = BMU.ZONE_CATEGORY_SOLOARENA
@@ -2020,6 +2021,10 @@ function ListView:update()
 					-- Solo Arenas
 					texture_normal = BMU_textures.soloArenaBtn
 					texture_over = BMU_textures.soloArenaBtnOver
+				elseif message.category == BMU_ZONE_CATEGORY_SOLODUNGEON then
+					-- Solo Dungeons
+					texture_normal = BMU_textures.soloDungeonBtn
+					texture_over = BMU_textures.soloDungeonBtnOver
 				elseif message.zoneWithoutPlayer and GetInteractionType() ~= INTERACTION_FAST_TRAVEL then
 					-- zones without players (fast travel for gold)
 					-- show normal icon if player is at a wayshrine (travel for free)

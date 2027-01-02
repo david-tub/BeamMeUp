@@ -44,6 +44,7 @@ local BMU_ZONE_CATEGORY_HOUSE = BMU.ZONE_CATEGORY_HOUSE
 local BMU_ZONE_CATEGORY_GRPDUNGEON = BMU.ZONE_CATEGORY_GRPDUNGEON
 local BMU_ZONE_CATEGORY_TRAIL = BMU.ZONE_CATEGORY_TRAIL
 local BMU_ZONE_CATEGORY_ENDLESSD = BMU.ZONE_CATEGORY_ENDLESSD
+local BMU_ZONE_CATEGORY_SOLODUNGEON = BMU.ZONE_CATEGORY_SOLODUNGEON
 local BMU_ZONE_CATEGORY_GRPZONES = BMU.ZONE_CATEGORY_GRPZONES
 local BMU_ZONE_CATEGORY_GRPARENA = BMU.ZONE_CATEGORY_GRPARENA
 local BMU_ZONE_CATEGORY_SOLOARENA = BMU.ZONE_CATEGORY_SOLOARENA
@@ -551,6 +552,7 @@ function BMU.initializeBlacklist()
 		BMU_joinBlacklist(BMU.blacklistGroupZones)
 		BMU_joinBlacklist(BMU.blacklistGroupArenas)
 		BMU_joinBlacklist(BMU.blacklistEndlessDungeons)
+		BMU_joinBlacklist(BMU.blacklistSoloDungeons)
 	end
 	
 	-- hide Houses
@@ -609,6 +611,11 @@ function BMU.initializeCategoryMap()
 	-- Endless Dungeons
 	for index, value in pairs(BMU.blacklistEndlessDungeons) do
 		BMU_CategoryMap[value] = BMU_ZONE_CATEGORY_ENDLESSD
+	end
+
+	-- Solo Dungeons
+	for index, value in pairs(BMU.blacklistSoloDungeons) do
+		BMU_CategoryMap[value] = BMU_ZONE_CATEGORY_SOLODUNGEON
 	end
 	
 	-- Group Zones
@@ -922,6 +929,7 @@ local function OnAddOnLoaded(eventCode, addOnName)
 		["dungeonFinder"] = {
 			["showArenas"] = true,
 			["showGroupArenas"] = true,
+			["showSoloDungeons"] = true,
 			["showDungeons"] = true,
 			["showTrials"] = true,
 			["showEndlessDungeons"] = true,

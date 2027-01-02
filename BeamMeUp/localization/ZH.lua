@@ -43,6 +43,7 @@ local strings = {
     ["SI_TELE_UI_TOGGLE_GROUP_ARENAS"] = "组队竞技场",
     ["SI_TELE_UI_TOGGLE_TRIALS"] = "试炼",
     ["SI_TELE_UI_TOGGLE_ENDLESS_DUNGEONS"] = "Endless Dungeons",
+    ["SI_TELE_UI_TOGGLE_SOLO_DUNGEONS"] = "Solo Dungeons",
     ["SI_TELE_UI_TOGGLE_GROUP_DUNGEONS"] = "组队地下城",
     ["SI_TELE_UI_TOGGLE_SORT_ACRONYM"] = "以首字母排序",
     ["SI_TELE_UI_DAYS_LEFT"] = "%d 天剩余",

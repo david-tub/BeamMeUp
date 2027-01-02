@@ -43,6 +43,7 @@ local strings = {
     ["SI_TELE_UI_TOGGLE_GROUP_ARENAS"] = "Групповые арены",
     ["SI_TELE_UI_TOGGLE_TRIALS"] = "Испытания",
     ["SI_TELE_UI_TOGGLE_ENDLESS_DUNGEONS"] = "Бесконечные подземелья",
+    ["SI_TELE_UI_TOGGLE_SOLO_DUNGEONS"] = "Solo Dungeons",
     ["SI_TELE_UI_TOGGLE_GROUP_DUNGEONS"] = "Групповые подземелья",
     ["SI_TELE_UI_TOGGLE_SORT_ACRONYM"] = "Отсортировать по аббревиатуре",
     ["SI_TELE_UI_DAYS_LEFT"] = "%d дней",

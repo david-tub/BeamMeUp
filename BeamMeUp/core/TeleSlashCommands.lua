@@ -478,6 +478,7 @@ local function BMU_sc_initializeSlashPorting()
 	BMU_sc_joinBlacklistForSlashPorting(BMU.blacklistGroupZones)
 	BMU_sc_joinBlacklistForSlashPorting(BMU.blacklistGroupArenas)
 	BMU_sc_joinBlacklistForSlashPorting(BMU.blacklistEndlessDungeons)
+	BMU_sc_joinBlacklistForSlashPorting(BMU.blacklistSoloDungeons)
 
 	-- initialize chat commands
 	-- check if zone name data is available in client language

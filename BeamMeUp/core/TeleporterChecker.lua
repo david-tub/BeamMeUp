@@ -47,6 +47,7 @@ local BMU_ZONE_CATEGORY_HOUSE = BMU.ZONE_CATEGORY_HOUSE
 local BMU_ZONE_CATEGORY_GRPDUNGEON = BMU.ZONE_CATEGORY_GRPDUNGEON
 local BMU_ZONE_CATEGORY_TRAIL = BMU.ZONE_CATEGORY_TRAIL
 local BMU_ZONE_CATEGORY_ENDLESSD = BMU.ZONE_CATEGORY_ENDLESSD
+local BMU_ZONE_CATEGORY_SOLODUNGEON = BMU.ZONE_CATEGORY_SOLODUNGEON
 local BMU_ZONE_CATEGORY_GRPZONES = BMU.ZONE_CATEGORY_GRPZONES
 local BMU_ZONE_CATEGORY_GRPARENA = BMU.ZONE_CATEGORY_GRPARENA
 local BMU_ZONE_CATEGORY_SOLOARENA = BMU.ZONE_CATEGORY_SOLOARENA
@@ -3872,6 +3873,7 @@ function BMU.createTableDungeons(args)
 	local resultListArenas = {}
 	local resultListGroupArenas = {}
 	local resultListTrials = {}
+	local resultListSoloDungeons = {}
 	local resultListGroupDungeons = {}
 
 	if BMU_savedVarsCharDungeonFinder.showEndlessDungeons then
@@ -4022,6 +4024,43 @@ function BMU.createTableDungeons(args)
 	end
 
 
+	if BMU_savedVarsCharDungeonFinder.showSoloDungeons then
+		for _, zoneId in ipairs(BMU.blacklistSoloDungeons) do
+			local entry = BMU_createDungeonRecord(zoneId)
+			if entry then
+				if BMU_savedVarsCharDungeonFinder.toggleShowZoneNameDungeonName then
+					-- show zone name instead of instance name
+					entry.zoneName = entry.parentZoneName
+				end
+				table_insert(resultListSoloDungeons, entry)
+			end
+		end
+
+		if BMU_savedVarsCharDungeonFinder.sortByAcronym then
+			-- sort by acronym
+			table_sort(resultListSoloDungeons, function(a, b)
+				return a.acronym < b.acronym
+			end)
+		else
+			-- sort by release and name
+			table_sort(resultListSoloDungeons, function(a, b)
+				if a.updateNum ~= b.updateNum then
+					return (a.updateNum < b.updateNum and BMU_savedVarsCharDungeonFinder.sortByReleaseASC) or (a.updateNum > b.updateNum and BMU_savedVarsCharDungeonFinder.sortByReleaseDESC)
+				end
+				return a.zoneName < b.zoneName
+			end)
+		end
+
+		-- add headline
+		if #resultListSoloDungeons > 0 then
+			local entry = BMU_createBlankRecord()
+			entry.zoneName = "-- " .. string_upper(BMU_SI_Get(SI_TELE_UI_TOGGLE_SOLO_DUNGEONS)) .. " --"
+			entry.textColorZoneName = colorGray
+			table_insert(resultListSoloDungeons, 1, entry)
+		end
+	end
+
+
 	if BMU_savedVarsCharDungeonFinder.showDungeons then
 		for _, zoneId in ipairs(BMU.blacklistGroupDungeons) do
 			local entry = BMU_createDungeonRecord(zoneId)
@@ -4057,6 +4096,7 @@ function BMU.createTableDungeons(args)
 			table_insert(resultListGroupDungeons, 1, entry)
 		end
 	end
+
 
 	-- merge all lists together into 1 resultsList
 	local resultList = {}

@@ -43,6 +43,7 @@ local strings = {
     ["SI_TELE_UI_TOGGLE_GROUP_ARENAS"] = "Gruppen-Arenen",
     ["SI_TELE_UI_TOGGLE_TRIALS"] = "Prüfungen",
     ["SI_TELE_UI_TOGGLE_ENDLESS_DUNGEONS"] = "Endlose Verliese",
+    ["SI_TELE_UI_TOGGLE_SOLO_DUNGEONS"] = "Solo Verliese",
     ["SI_TELE_UI_TOGGLE_GROUP_DUNGEONS"] = "Verliese",
     ["SI_TELE_UI_TOGGLE_SORT_ACRONYM"] = "Nach Kürzel sortieren",
     ["SI_TELE_UI_DAYS_LEFT"] = "%d Tage",

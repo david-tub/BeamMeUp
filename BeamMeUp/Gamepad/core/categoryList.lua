@@ -735,6 +735,13 @@ function categoryList:BuildDungeonsCategoryOptions(groupId, settingsGroupId, sor
 			checked = getTeleporterSettingByKey('showTrials', "dungeonFinder"),
 		},
 		{
+			filterName = GetString(SI_TELE_UI_TOGGLE_SOLO_DUNGEONS),
+			callback = function(data)
+				self:ToggleBMUSettingByKey('showSoloDungeons', data.checked, "dungeonFinder")
+			end,
+			checked = getTeleporterSettingByKey('showSoloDungeons', "dungeonFinder"),
+		},
+		{
 			filterName = GetString(SI_TELE_UI_TOGGLE_GROUP_DUNGEONS),
 			callback = function(data)
 				self:ToggleBMUSettingByKey('showDungeons', data.checked, "dungeonFinder")

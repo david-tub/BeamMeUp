@@ -43,6 +43,7 @@ local strings = {
     ["SI_TELE_UI_TOGGLE_GROUP_ARENAS"] = "グループアリーナ",
     ["SI_TELE_UI_TOGGLE_TRIALS"] = "試練",
     ["SI_TELE_UI_TOGGLE_ENDLESS_DUNGEONS"] = "エンドレスダンジョン",
+    ["SI_TELE_UI_TOGGLE_SOLO_DUNGEONS"] = "Solo Dungeons",
     ["SI_TELE_UI_TOGGLE_GROUP_DUNGEONS"] = "グループダンジョン",
     ["SI_TELE_UI_TOGGLE_SORT_ACRONYM"] = "頭文字で並び替え",
     ["SI_TELE_UI_DAYS_LEFT"] = "残り日数 %d",

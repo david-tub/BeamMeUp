@@ -180,6 +180,7 @@ local strings = {
     ["SI_TELE_SETTINGS_HIDE_HOUSE_TOUR_HOUSES"] = "Ausblenden von Heimschau-Häusern",
     ["SI_TELE_SETTINGS_HIDE_HOUSE_TOUR_HOUSES_TOOLTIP"] = "Blende alle Häuser, die über die Heimschau gefunden wurden, in der Hauptliste aus.",
     ["SI_TELE_SETTINGS_HEADER_STATS"] = "Statistiken",
+    ["SI_TELE_SETTINGS_HEADER_CREDITS"] = "Danksagung",
     ["SI_TELE_SETTINGS_MOST_PORTED_ZONES"] = "Meist bereiste Zonen:",
     ["SI_TELE_SETTINGS_INSTALLED_SCINCE"] = "Mindestens installiert seit:",
     ["SI_TELE_SETTINGS_INFO_CHARACTER_DEPENDING"] = "Diese Option ist an deinem Charakter gebunden (nicht accountweit)!",

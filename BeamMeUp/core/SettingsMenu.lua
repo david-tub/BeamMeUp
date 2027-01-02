@@ -1096,6 +1096,29 @@ local function SetupOptionsMenu(addonName) --index == Addon name                
 			  width = "half",
 			  submenu = "stats",
          },
+	     {
+              type = "description",
+              text = "A huge thank you to everyone who helped shape this addon! Whether you shared great ideas, joined the discussions, reported bugs, or contributed code and solutions — this project wouldn't be what it is today without your support!",
+			  submenu = "credits",
+         },
+		 {
+              type = "divider",
+			  submenu = "credits",
+         },
+	     {
+              type = "description",
+              text =
+			  	"Coding & Technical Solutions\n" ..
+			  	BMU_colorizeText("Baertram, Altorus13, Treuce, igx31", "gold") ..
+				"\n\nGamepad & Console Integration\n" ..
+			  	BMU_colorizeText("Saranicole1980, IsJustaGhost", "gold") ..
+				"\n\nTranslations\n" ..
+				BMU_colorizeText("Hypnos882382, Provision, TGCGeek, Oakiyo, igx31, Siegtime, shinntarou, DoubleMean, KLISK, M-ree, bopogatop, Th3M3nT0r, Jarogniewa, Sairiin, Telmatoscopus, Kushina, Whasabi, Damifan\n", "gold") ..
+				"\n\nCommunity\n" ..
+			  	"And thank you to everyone else who shared ideas, feedback, and discussions along the way — even if your name isn't listed here, your support is truly appreciated!",
+			  width = "half",
+			  submenu = "credits",
+         },
     }
 
 	--LAM2:RegisterOptionControls(appName .. "Options", optionsData)
@@ -1157,10 +1180,15 @@ local function SetupOptionsMenu(addonName) --index == Addon name                
 		name = BMU_SI_Get(SI_TELE_SETTINGS_HEADER_STATS),
 		controls = optionsBySubmenu["stats"],
 	}
+	local submenu10 = {
+		type = "submenu",
+		name = BMU_SI_Get(SI_TELE_SETTINGS_HEADER_CREDITS),
+		controls = optionsBySubmenu["credits"],
+	}
 
 	-- register all submenus with options
 	-- TODO: add submenu1
-	LAM2:RegisterOptionControls(appName .. "Options", {submenu1, submenu2, submenu3, submenu4, submenu5, submenu6, submenu7, submenu8, submenu9})
+	LAM2:RegisterOptionControls(appName .. "Options", {submenu1, submenu2, submenu3, submenu4, submenu5, submenu6, submenu7, submenu8, submenu9, submenu10})
 end
 
 BMU.SetupOptionsMenu = SetupOptionsMenu

@@ -165,6 +165,7 @@ local strings = {
     ["SI_TELE_SETTINGS_HIDE_HOUSE_TOUR_HOUSES"] = "Hide House Tour houses",
     ["SI_TELE_SETTINGS_HIDE_HOUSE_TOUR_HOUSES_TOOLTIP"] = "Hide houses found via the House Tours browser in the main list.",
     ["SI_TELE_SETTINGS_HEADER_STATS"] = "統計情報",
+    ["SI_TELE_SETTINGS_HEADER_CREDITS"] = "Credits",
     ["SI_TELE_SETTINGS_MOST_PORTED_ZONES"] = "最も移動したゾーン：",
     ["SI_TELE_SETTINGS_INSTALLED_SCINCE"] = "インストール日：",
     ["SI_TELE_SETTINGS_INFO_CHARACTER_DEPENDING"] = "この項目はキャラクター毎に設定されます(グローバル設定ではありません)！",

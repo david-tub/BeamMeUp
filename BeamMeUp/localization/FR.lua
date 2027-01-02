@@ -165,6 +165,7 @@ local strings = {
     ["SI_TELE_SETTINGS_HIDE_HOUSE_TOUR_HOUSES"] = "Hide House Tour houses",
     ["SI_TELE_SETTINGS_HIDE_HOUSE_TOUR_HOUSES_TOOLTIP"] = "Hide houses found via the House Tours browser in the main list.",
     ["SI_TELE_SETTINGS_HEADER_STATS"] = "Statistiques",
+    ["SI_TELE_SETTINGS_HEADER_CREDITS"] = "Credits",
     ["SI_TELE_SETTINGS_MOST_PORTED_ZONES"] = "Zones les plus fréquentes :",
     ["SI_TELE_SETTINGS_INSTALLED_SCINCE"] = "Installé au moins depuis :",
     ["SI_TELE_SETTINGS_INFO_CHARACTER_DEPENDING"] = "Cette option est uniquement liée à ce personnage.",

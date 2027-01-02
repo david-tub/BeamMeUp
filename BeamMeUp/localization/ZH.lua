@@ -165,6 +165,7 @@ local strings = {
     ["SI_TELE_SETTINGS_HIDE_HOUSE_TOUR_HOUSES"] = "Hide House Tour houses",
     ["SI_TELE_SETTINGS_HIDE_HOUSE_TOUR_HOUSES_TOOLTIP"] = "Hide houses found via the House Tours browser in the main list.",
     ["SI_TELE_SETTINGS_HEADER_STATS"] = "统计",
+    ["SI_TELE_SETTINGS_HEADER_CREDITS"] = "Credits",
     ["SI_TELE_SETTINGS_MOST_PORTED_ZONES"] = "最常去区域:",
     ["SI_TELE_SETTINGS_INSTALLED_SCINCE"] = "至少从此时已安装:",
     ["SI_TELE_SETTINGS_INFO_CHARACTER_DEPENDING"] = "此功能关联到您的角色 (非账号全局设置)!",

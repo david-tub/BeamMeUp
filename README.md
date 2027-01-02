@@ -44,7 +44,7 @@ This guide will help developers to maintain the addon for further game updates.
     - zoneId of the house (not the parent zone)
 
 #### New instance (group dungeon, trial, arena and endless dungeon)
-- Update `BMU.blacklistGroupDungeons` or `BMU.blacklistRaids` or `BMU.blacklistSoloArenas` or `BMU.blacklistGroupArenas` or `BMU.blacklistEndlessDungeons`
+- Update `BMU.blacklistGroupDungeons` or `BMU.blacklistRaids` or `BMU.blacklistSoloArenas` or `BMU.blacklistGroupArenas` or `BMU.blacklistEndlessDungeons` or `BMU.blacklistSoloDungeons`
     - zoneId of the instance
 - Update `BMU.nodeIndexMap`
     - zoneId of the instance as index
